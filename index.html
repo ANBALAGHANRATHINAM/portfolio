@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anbalaghan Rathinam | Data Scientist</title>
+  <meta name="description" content="Anbalaghan Rathinam — Data Scientist & AI/ML Engineer specializing in Machine Learning, Deep Learning, NLP, Generative AI, and End-to-End Analytics." />
+  <meta property="og:title" content="Anbalaghan Rathinam | Data Scientist & AI/ML Engineer" />
+  <meta property="og:description" content="Building intelligent models and shipping end-to-end AI, Machine Learning, Computer Vision, RAG, and Analytics applications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/portrait-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060608'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2334D399' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='26' fill='%23F4F4F0'%3EAR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060608',
+            surface: '#0B0C10',
+            card: '#101218',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #060608;
+      color: #F4F4F0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    /* 2px Top Scroll Progress Hairline */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #10B981, #34D399, #A7F3D0);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+      pointer-events: none;
+    }
+    /* Subtle architectural vertical grid lines */
+    .editorial-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 20% 100%;
+    }
+    /* Whole-page fixed Neural Mesh Canvas */
+    #neuralCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Ambient cursor glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(640px circle at var(--mx, 50%) var(--my, 20%), rgba(16, 185, 129, 0.09), transparent 62%),
+        radial-gradient(760px circle at 82% 20%, rgba(52, 211, 153, 0.055), transparent 55%);
+    }
+    /* Preloader */
+    #preloader {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #preloader.done {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+    }
+    /* Hero Portrait Box — Animated Backdrop Aura, Orbital Ring & Rotating Light-Beam Border */
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .radar-spin { animation: slowSpin 38s linear infinite; }
+    .radar-spin-rev { animation: slowSpin 54s linear infinite reverse; }
+    .hero-aura { animation: auraPulse 6s ease-in-out infinite; }
+    .hero-dot-backdrop {
+      background-image: radial-gradient(rgba(52, 211, 153, 0.28) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.9) 25%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.9) 25%, transparent 72%);
+    }
+    .hero-frame-shell {
+      position: relative;
+      padding: 1.5px;
+      border-radius: 1.6rem;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(16, 185, 129, 0.14);
+    }
+    .hero-frame-shell::before {
+      content: "";
+      position: absolute;
+      inset: -45%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 255deg,
+        rgba(52, 211, 153, 0.32) 295deg,
+        rgba(167, 243, 208, 0.95) 330deg,
+        rgba(52, 211, 153, 0.55) 348deg,
+        transparent 360deg
+      );
+      animation: slowSpin 7.5s linear infinite;
+      pointer-events: none;
+    }
+    .hero-frame-inner {
+      position: relative;
+      z-index: 2;
+      border-radius: calc(1.6rem - 1.5px);
+      overflow: hidden;
+      background: #0b0d0e;
+    }
+    /* 3D Glass Tilt + Live Cursor Specular Glint on Hero Portrait */
+    .hero-tilt-stage {
+      perspective: 1100px;
+    }
+    #heroTiltCard {
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+    }
+    #heroGlintLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(167, 243, 208, 0.22), rgba(255, 255, 255, 0.06) 35%, transparent 68%);
+      mix-blend-mode: screen;
+    }
+    #heroTiltCard:hover #heroGlintLayer {
+      opacity: 1;
+    }
+    /* Prevent browser ghost-image dragging across all images */
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    /* 3D Hanging Lanyard ID Card + Holographic Sheen */
+    .lanyard-scene { perspective: 1200px; }
+    #idCardTilt { transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1); }
+    .id-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1.25, 0.36, 1);
+      cursor: pointer;
+    }
+    .id-card-3d.is-flipped { transform: rotateY(180deg); }
+    .id-card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .id-card-back { transform: rotateY(180deg); }
+    .holo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 24px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      mix-blend-mode: overlay;
+      background:
+        radial-gradient(240px circle at var(--hx, 50%) var(--hy, 50%), rgba(255,255,255,0.75), rgba(52,211,153,0.3) 38%, rgba(56,189,248,0.2) 62%, transparent 80%);
+    }
+    .id-card-3d:hover .holo-sheen { opacity: 0.9; }
+    .pulse-bar {
+      animation: pulseWave 1.6s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .pulse-bar:nth-child(2) { animation-delay: 0.15s; }
+    .pulse-bar:nth-child(3) { animation-delay: 0.3s; }
+    .pulse-bar:nth-child(4) { animation-delay: 0.45s; }
+    .pulse-bar:nth-child(5) { animation-delay: 0.6s; }
+    .pulse-bar:nth-child(6) { animation-delay: 0.25s; }
+    .pulse-bar:nth-child(7) { animation-delay: 0.5s; }
+    @keyframes pulseWave {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    /* Cute Animated Full-Body 3D Figurine Greeting Wave + "Hi!" Bubble */
+    @keyframes miniHiWave {
+      0%, 54%, 100% { transform: rotate(0deg) translateY(0px); }
+      60% { transform: rotate(-7deg) translateY(-2.5px); }
+      66% { transform: rotate(6deg) translateY(-3px); }
+      72% { transform: rotate(-6deg) translateY(-2px); }
+      78% { transform: rotate(4deg) translateY(-1px); }
+      84% { transform: rotate(0deg) translateY(0px); }
+    }
+    @keyframes hiBubblePop {
+      0%, 52%, 88%, 100% { opacity: 0; transform: translateY(4px) scale(0.75); }
+      58%, 82% { opacity: 1; transform: translateY(0px) scale(1); }
+    }
+    .mini-figurine-wave {
+      transform-origin: 50% 92%;
+      animation: miniHiWave 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
+    }
+    .mini-hi-bubble {
+      animation: hiBubblePop 4.2s ease-in-out infinite;
+    }
+    #idCard3D:hover .mini-hi-bubble {
+      opacity: 1 !important;
+      transform: translateY(0px) scale(1) !important;
+    }
+    /* Infinite Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    /* 3D Keycap Periodic Deck with Neighbor Ripple Glow */
+    .pt-tile {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(12,14,19,0.92) 55%, rgba(8,9,13,0.98) 100%);
+      box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.13);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
+    }
+    .pt-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(125px circle at var(--tx, 50%) var(--ty, 50%), var(--tile-glow, rgba(52,211,153,0.32)), transparent 70%);
+      pointer-events: none;
+    }
+    .pt-tile:hover::before, .pt-tile.active::before { opacity: 1; }
+    .pt-tile.neighbor {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.22) !important;
+    }
+    .pt-tile:hover, .pt-tile.active {
+      transform: translateY(-6px) scale(1.045);
+      z-index: 10;
+    }
+    .pt-tile:active { transform: translateY(1px) scale(0.99); }
+    .pt-tile.dimmed { opacity: 0.18; transform: scale(0.95); }
+    @keyframes tilePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tile-animate { animation: tilePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    /* Orbiting atom ring */
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .orbit-ring { animation: orbitSpin 9s linear infinite; }
+    .orbit-ring-reverse { animation: orbitSpin 14s linear infinite reverse; }
+    /* Animated live pipeline step nodes */
+    .pipeline-node {
+      transition: border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease, transform 0.35s ease;
+    }
+    .pipeline-node.flow-active {
+      border-color: rgba(52, 211, 153, 0.72) !important;
+      background-color: rgba(16, 185, 129, 0.11) !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(167, 243, 208, 0.25);
+      transform: translateY(-2px);
+    }
+    .pipeline-node.flow-active .flow-dot {
+      background-color: #34D399 !important;
+      box-shadow: 0 0 10px #34D399;
+    }
+    /* Magnetic button */
+    .magnetic {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .orbit-ring, .orbit-ring-reverse, .pulse-bar, .radar-spin, .radar-spin-rev, .hero-aura, .hero-frame-shell::before, .mini-figurine-wave, .mini-hi-bubble { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      #neuralCanvas { display: none; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #060608; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(52,211,153,0.45); }
+  </style>
+</head>
+<body class="bg-obsidian text-[#F4F4F0] antialiased selection:bg-emerald-400 selection:text-black">
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <div class="editorial-grid" aria-hidden="true"></div>
+  <!-- Full-page fixed Neural Constellation Canvas -->
+  <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+  <!-- CINEMATIC PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-50 bg-[#050507] flex flex-col justify-between p-6 sm:p-10 cursor-pointer" title="Click to skip">
+    <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.22em] uppercase text-white/40">
+      <span>DATA SCIENCE &amp; AI</span>
+      <span class="hover:text-emerald-300 transition">CLICK TO SKIP</span>
+    </div>
+    <div class="flex flex-col items-center justify-center gap-6">
+      <div class="w-16 h-16 rounded-full border border-emerald-400/40 flex items-center justify-center relative">
+        <span class="font-semibold tracking-tight text-lg text-[#F4F4F0]">AR</span>
+        <span class="absolute inset-0 rounded-full border border-emerald-400/50 animate-ping opacity-25"></span>
+      </div>
+      <div class="w-56 sm:w-72 h-[2px] bg-white/10 rounded-full overflow-hidden">
+        <div id="preloaderBar" class="h-full bg-emerald-400 rounded-full transition-all duration-100" style="width: 0%;"></div>
+      </div>
+      <p class="text-[11px] font-mono tracking-[0.2em] uppercase text-white/45">Initializing Portfolio</p>
+    </div>
+    <div class="flex items-end justify-between">
+      <div class="text-[11px] font-mono tracking-[0.18em] uppercase text-white/45 leading-relaxed">
+        <div>ANBALAGHAN RATHINAM</div>
+        <div class="text-emerald-400/65">DATA SCIENTIST · AI / ML ENGINEER</div>
+      </div>
+      <div id="preloaderCount" class="text-6xl sm:text-8xl font-bold tracking-tighter text-[#F4F4F0]/90 tabular-nums leading-none">0</div>
+    </div>
+  </div>
+
+  <!-- FLOATING PILL NAVBAR (Clean — no Ctrl+K) -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <a href="#hero" data-scroll="hero" class="nav-jump flex items-center gap-2.5 bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 rounded-full pl-2 pr-4 py-1.5 hover:border-emerald-400/35 transition">
+        <span class="w-7 h-7 rounded-full bg-[#F4F4F0] text-black font-bold text-xs flex items-center justify-center">AR</span>
+        <span class="text-xs font-medium tracking-tight text-[#F4F4F0]/90 hidden sm:inline">Anbalaghan</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 rounded-full p-1.5 shadow-xl">
+        <a href="#about" data-nav="about" data-scroll="about" class="nav-link nav-jump px-3.5 py-1.5 rounded-full text-xs font-medium text-white/65 hover:text-white transition">About</a>
+        <a href="#stack" data-nav="stack" data-scroll="stack" class="nav-link nav-jump px-3.5 py-1.5 rounded-full text-xs font-medium text-white/65 hover:text-white transition">Stack</a>
+        <a href="#projects" data-nav="projects" data-scroll="projects" class="nav-link nav-jump px-3.5 py-1.5 rounded-full text-xs font-medium text-white/65 hover:text-white transition">Projects</a>
+        <a href="#education" data-nav="education" data-scroll="education" class="nav-link nav-jump px-3.5 py-1.5 rounded-full text-xs font-medium text-white/65 hover:text-white transition">Education</a>
+        <a href="#impact" data-nav="impact" data-scroll="impact" class="nav-link nav-jump px-3.5 py-1.5 rounded-full text-xs font-medium text-white/65 hover:text-white transition">Impact</a>
+        <a href="#contact" data-nav="contact" data-scroll="contact" class="nav-link nav-jump px-3.5 py-1.5 rounded-full text-xs font-medium text-white/65 hover:text-white transition">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/ANBALAGHANRATHINAM" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 text-white/70 hover:text-emerald-300 hover:border-emerald-400/35 transition">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/anbalaghan-rathinam" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 text-white/70 hover:text-emerald-300 hover:border-emerald-400/35 transition">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden w-9 h-9 rounded-full bg-[#0B0C10]/85 backdrop-blur-xl border border-white/10 flex items-center justify-center text-white/80 hover:text-white">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-[#0B0C10]/95 backdrop-blur-2xl border border-white/10 rounded-2xl p-3 shadow-2xl">
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="#about" data-scroll="about" class="mobile-nav-link nav-jump px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/5">About</a>
+        <a href="#stack" data-scroll="stack" class="mobile-nav-link nav-jump px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/5">Stack</a>
+        <a href="#projects" data-scroll="projects" class="mobile-nav-link nav-jump px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/5">Projects</a>
+        <a href="#education" data-scroll="education" class="mobile-nav-link nav-jump px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/5">Education</a>
+        <a href="#impact" data-scroll="impact" class="mobile-nav-link nav-jump px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/5">Impact</a>
+        <a href="#contact" data-scroll="contact" class="mobile-nav-link nav-jump px-3 py-2.5 rounded-xl text-xs font-medium text-white/80 hover:bg-white/5">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO SECTION WITH TRUE TRANSPARENT CUTOUT + DATA-RADAR BACKLIGHT -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 px-5 sm:px-8 overflow-hidden">
+      <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3.5">
+            <!-- Clean unified Inter typography -->
+            <h1 class="text-4xl sm:text-5xl xl:text-[3.75rem] font-bold tracking-[-0.04em] leading-[1.04] text-[#F4F4F0] sm:whitespace-nowrap">
+              Anbalaghan Rathinam<span class="text-emerald-400">.</span>
+            </h1>
+
+            <!-- Role + Crisp 3-word "Open to Work" Recruiter Pill -->
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-sm sm:text-base font-medium text-white/85 tracking-tight">Data Scientist · AI / ML Engineer</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-400/35 text-[11px] font-mono font-medium text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Open to Work</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-2 max-w-xl">
+            <p class="text-lg sm:text-xl text-[#F4F4F0]/85 font-normal leading-relaxed">
+              Building <span class="text-[#F4F4F0] font-medium border-b border-white/30 pb-0.5">intelligent models</span>.
+              Shipping <span class="text-[#F4F4F0] font-medium border-b border-emerald-400/70 pb-0.5">end-to-end AI solutions</span>.
+            </p>
+            <p class="text-sm text-white/55 leading-relaxed pt-0.5">
+              Turning raw data into deployed Machine Learning, Computer Vision, RAG, and Analytics applications—from feature engineering to live production dashboards.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects" data-scroll="projects" class="magnetic nav-jump inline-flex items-center gap-2 bg-[#F4F4F0] text-black font-semibold text-sm px-6 py-3 rounded-full hover:bg-emerald-300 transition">
+              <span>Explore My Work</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" data-scroll="contact" class="magnetic nav-jump inline-flex items-center gap-2 bg-white/[0.04] border border-white/15 text-[#F4F4F0] font-medium text-sm px-6 py-3 rounded-full hover:bg-emerald-500/10 hover:border-emerald-400/45 transition">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Framed Studio Portrait Box + Animated Geometric Data Backdrop & Luminous Border Beam -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-72 sm:w-80 lg:w-[370px] aspect-square flex items-center justify-center">
+            <!-- Animated Ambient Backdrop Layer (Dot-Matrix + Emerald Aura + Orbital Data Rings) -->
+            <div id="heroRingLayer" class="absolute -inset-12 flex items-center justify-center pointer-events-none transition-transform duration-300 ease-out">
+              <div class="hero-dot-backdrop absolute inset-2"></div>
+              <div class="hero-aura absolute w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.24)_0%,rgba(52,211,153,0.08)_44%,transparent_72%)] blur-2xl"></div>
+
+              <!-- Outer Slow-Rotating Telemetry Ring peeking cleanly around the portrait box -->
+              <svg class="radar-spin absolute w-[98%] h-[98%] text-emerald-400/22" viewBox="0 0 440 440" fill="none" aria-hidden="true">
+                <circle cx="220" cy="220" r="204" stroke="currentColor" stroke-width="1" stroke-dasharray="4 11" />
+                <circle cx="220" cy="16" r="3.5" fill="#34D399" />
+                <circle cx="424" cy="220" r="2.5" fill="#A7F3D0" opacity="0.8" />
+                <circle cx="220" cy="424" r="2.5" fill="#34D399" opacity="0.65" />
+                <path d="M220 4 L220 20 M436 220 L420 220 M220 436 L220 420 M4 220 L20 220" stroke="currentColor" stroke-width="1.1" />
+              </svg>
+
+              <!-- Counter-Rotating Fine Geometric Arc -->
+              <svg class="radar-spin-rev absolute w-[88%] h-[88%] text-white/10" viewBox="0 0 440 440" fill="none" aria-hidden="true">
+                <circle cx="220" cy="220" r="204" stroke="currentColor" stroke-width="1" stroke-dasharray="56 26 10 26" />
+                <circle cx="76" cy="76" r="2.8" fill="#34D399" opacity="0.75" />
+                <circle cx="364" cy="364" r="2.2" fill="#F4F4F0" opacity="0.5" />
+              </svg>
+            </div>
+
+            <!-- Subtle Architectural Corner Brackets outside the portrait frame -->
+            <span class="pointer-events-none absolute -top-2.5 -left-2.5 w-5 h-5 border-t-2 border-l-2 border-emerald-400/55 rounded-tl-md"></span>
+            <span class="pointer-events-none absolute -top-2.5 -right-2.5 w-5 h-5 border-t-2 border-r-2 border-white/20 rounded-tr-md"></span>
+            <span class="pointer-events-none absolute -bottom-2.5 -left-2.5 w-5 h-5 border-b-2 border-l-2 border-white/20 rounded-bl-md"></span>
+            <span class="pointer-events-none absolute -bottom-2.5 -right-2.5 w-5 h-5 border-b-2 border-r-2 border-emerald-400/55 rounded-br-md"></span>
+
+            <!-- Crisp Square Dark-Studio Portrait Card with 3D Glass Tilt, Specular Glint & Luminous Border Beam -->
+            <div id="heroParallax" class="hero-tilt-stage relative z-10 w-full h-full transition-transform duration-300 ease-out">
+              <div id="heroTiltCard" class="hero-frame-shell w-full h-full cursor-pointer">
+                <div class="hero-frame-inner w-full h-full">
+                  <img
+                    src="assets/portrait-hero.jpg"
+                    alt="Anbalaghan Rathinam portrait"
+                    draggable="false"
+                    class="w-full h-full object-cover object-top select-none"
+                  />
+                  <!-- Live Cursor Metallic Glass Glint -->
+                  <div id="heroGlintLayer" aria-hidden="true"></div>
+                  <!-- Subtle studio rim depth vignette -->
+                  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,transparent_60%,rgba(6,6,8,0.45)_100%)]"></div>
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#060608]/60 to-transparent"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & HOLOGRAPHIC 3D HANGING LANYARD ID CARD -->
+    <section id="about" class="scroll-mt-24 py-24 px-5 sm:px-8 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-7 reveal">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#F4F4F0]">
+            About me<span class="text-emerald-400">.</span>
+          </h2>
+
+          <p class="text-base sm:text-lg text-white/65 leading-relaxed max-w-2xl">
+            I'm a Data Scientist focused on designing, evaluating, and shipping practical Machine Learning, Deep Learning, NLP, and Generative AI systems. Grounded in scientific experimentation rigor, I approach every problem with hypothesis-driven feature engineering, disciplined validation, and a clear focus on shipping working AI applications beyond the notebook.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-white/40">WHAT I FOCUS ON</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/40 transition flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="text-sm font-medium text-[#F4F4F0]">Machine Learning &amp; Predictive Modeling</div>
+                  <div class="text-xs text-white/45 mt-0.5">Supervised, unsupervised &amp; tuned pipelines</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/40 transition flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-teal-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="text-sm font-medium text-[#F4F4F0]">Generative AI, NLP &amp; RAG Systems</div>
+                  <div class="text-xs text-white/45 mt-0.5">Transformers, intent classification &amp; fact validation</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/40 transition flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="text-sm font-medium text-[#F4F4F0]">Deep Learning &amp; Computer Vision</div>
+                  <div class="text-xs text-white/45 mt-0.5">CNNs, transfer learning &amp; real-time detection</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/40 transition flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-lime-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="text-sm font-medium text-[#F4F4F0]">Data Analytics &amp; BI Dashboards</div>
+                  <div class="text-xs text-white/45 mt-0.5">SQL pipelines, Power BI &amp; KPI storytelling</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/40 transition flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="text-sm font-medium text-[#F4F4F0]">End-to-End ML Deployment</div>
+                  <div class="text-xs text-white/45 mt-0.5">Streamlit, FastAPI, REST APIs &amp; AWS EC2</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/40 transition flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="text-sm font-medium text-[#F4F4F0]">Feature Engineering &amp; Statistics</div>
+                  <div class="text-xs text-white/45 mt-0.5">EDA, A/B testing &amp; rigorous evaluation</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp 3D Hanging Lanyard ID Card with Holographic Glare Sweep -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center reveal">
+          <div class="lanyard-scene w-full max-w-[300px] flex flex-col items-center">
+            <div class="w-5 h-14 bg-gradient-to-b from-white/10 via-white/25 to-white/15 rounded-t-sm border-x border-white/10"></div>
+            <div class="w-10 h-5 rounded-md bg-gradient-to-b from-zinc-300 to-zinc-600 border border-white/40 shadow-lg -mt-1 flex items-center justify-center">
+              <div class="w-5 h-1.5 rounded-full bg-zinc-900"></div>
+            </div>
+            <div class="w-3 h-3 rounded-full border-2 border-zinc-400 -mt-1 bg-obsidian"></div>
+
+            <div id="idCardTilt" class="w-full mt-1">
+              <div id="idCard3D" class="id-card-3d relative w-full h-[400px]" role="button" tabindex="0" aria-label="Tap to flip digital identity card">
+                <!-- FRONT FACE -->
+                <div class="id-card-face absolute inset-0 rounded-[24px] bg-gradient-to-b from-[#F5F5F1] to-[#E5E7E3] text-zinc-900 p-5 shadow-[0_30px_80px_rgba(0,0,0,0.75)] border border-white flex flex-col justify-between">
+                  <div class="holo-sheen" aria-hidden="true"></div>
+                  <div class="relative z-10 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      <span class="text-[10px] font-mono font-semibold tracking-[0.16em] uppercase text-zinc-500">OPEN TO WORK</span>
+                    </div>
+                    <div class="relative flex items-center gap-1.5">
+                      <span class="text-[10px] font-mono font-semibold text-zinc-500">AR</span>
+                      <div class="relative flex items-end justify-center w-10 h-11 -my-2">
+                        <span class="mini-hi-bubble pointer-events-none absolute -top-2.5 -left-4 px-1.5 py-0.5 rounded-full bg-zinc-900 text-emerald-300 text-[8px] font-mono font-bold tracking-wide shadow-sm">Hi!</span>
+                        <img
+                          draggable="false"
+                          src="assets/avatar-3d-wave.png"
+                          alt="Miniature 3D Anbalaghan figurine waving hi"
+                          class="mini-figurine-wave w-10 h-11 object-contain select-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 flex flex-col items-center text-center my-1">
+                    <div class="w-32 h-32 rounded-2xl overflow-hidden border-2 border-white shadow-md bg-zinc-200 mb-3">
+                      <img draggable="false"
+                        src="assets/portrait-id.jpg"
+                        alt="Anbalaghan Rathinam ID photo"
+                        class="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <div class="text-lg font-bold tracking-tight text-zinc-950 leading-tight">Anbalaghan Rathinam</div>
+                    <div class="text-xs font-semibold text-emerald-700 mt-1">Data Scientist · AI / ML Engineer</div>
+                    <div class="text-[11px] text-zinc-500 mt-0.5">Tamil Nadu, India</div>
+                  </div>
+
+                  <div class="relative z-10 pt-3 border-t border-zinc-300/80 flex items-center justify-between">
+                    <div class="flex items-end gap-1 h-5" aria-hidden="true">
+                      <span class="pulse-bar w-1 h-3 rounded-full bg-emerald-500"></span>
+                      <span class="pulse-bar w-1 h-5 rounded-full bg-emerald-600"></span>
+                      <span class="pulse-bar w-1 h-4 rounded-full bg-teal-500"></span>
+                      <span class="pulse-bar w-1 h-5 rounded-full bg-emerald-700"></span>
+                      <span class="pulse-bar w-1 h-3.5 rounded-full bg-teal-600"></span>
+                      <span class="pulse-bar w-1 h-4.5 rounded-full bg-emerald-500"></span>
+                      <span class="pulse-bar w-1 h-3 rounded-full bg-emerald-400"></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-zinc-500 uppercase">
+                      <span>Tap to flip</span>
+                      <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="id-card-face id-card-back absolute inset-0 rounded-[24px] bg-gradient-to-br from-[#121614] via-[#0B0D0C] to-[#070808] text-[#F4F4F0] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.85)] border border-emerald-400/20 flex flex-col justify-between">
+                  <div class="holo-sheen" aria-hidden="true"></div>
+                  <div class="relative z-10 flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-full bg-[#F4F4F0] text-black font-bold text-xs flex items-center justify-center">AR</span>
+                    <span class="text-[10px] font-mono tracking-[0.18em] uppercase text-emerald-400">AI ENGINEER SPEC</span>
+                  </div>
+
+                  <div class="relative z-10 space-y-3 my-auto">
+                    <div class="text-xs font-mono uppercase tracking-[0.16em] text-white/40">Focus</div>
+                    <p class="text-xs text-white/75 leading-relaxed">
+                      Designing and deploying end-to-end Machine Learning, Deep Learning, Computer Vision, and grounded Generative AI systems built for real-world impact.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                      <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                        <div class="text-[10px] font-mono text-emerald-300">ML &amp; DL</div>
+                        <div class="text-[11px] font-medium text-white mt-0.5">XGBoost · TF · PyTorch</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                        <div class="text-[10px] font-mono text-teal-300">GENAI &amp; CV</div>
+                        <div class="text-[11px] font-medium text-white mt-0.5">RAG · LLMs · OpenCV</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-white/45">
+                    <span>HCL GUVI · IIT-M '26</span>
+                    <span class="inline-flex items-center gap-1 text-white/65">
+                      <span>Flip</span>
+                      <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY TEAMS HIRE ME -->
+    <section class="py-16 px-5 sm:px-8 border-t border-white/[0.06] bg-obsidian/50 backdrop-blur-sm">
+      <div class="max-w-6xl mx-auto space-y-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#F4F4F0]">
+            Why teams hire me<span class="text-emerald-400">.</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-white/45 max-w-md">
+            What I bring to a Data Science or AI engineering team from day one.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/35 transition p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+              <i data-lucide="rocket" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-semibold text-[#F4F4F0]">Production-First Mindset</h3>
+            <p class="text-xs text-white/55 leading-relaxed">
+              I don't stop at Jupyter notebooks—every model is cleaned, validated, and shipped as an interactive application users can actually test.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/35 transition p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-semibold text-[#F4F4F0]">Grounded, Reliable AI</h3>
+            <p class="text-xs text-white/55 leading-relaxed">
+              I build structured fact checks and safe abstention into GenAI &amp; RAG workflows so outputs stay trustworthy instead of hallucinating.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/35 transition p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-semibold text-[#F4F4F0]">End-to-End Fluency</h3>
+            <p class="text-xs text-white/55 leading-relaxed">
+              Comfortable owning the full data lifecycle—from REST API ingestion and SQL schema design to deep learning and executive BI dashboards.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/35 transition p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+              <i data-lucide="flask-conical" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-semibold text-[#F4F4F0]">Scientific Rigor</h3>
+            <p class="text-xs text-white/55 leading-relaxed">
+              Trained in experimental precision—I benchmark competing architectures, tune via cross-validation, and let real metrics drive every trade-off.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER STRIP -->
+    <div class="py-5 border-y border-white/[0.07] bg-[#060608]/75 backdrop-blur-sm overflow-hidden select-none">
+      <div class="marquee-track text-sm sm:text-base font-medium tracking-tight text-white/75">
+        <div class="flex items-center gap-8 pr-8">
+          <span>Machine Learning</span><span class="text-emerald-400">✦</span>
+          <span>Generative AI &amp; RAG</span><span class="text-teal-400">✦</span>
+          <span>Deep Learning &amp; Computer Vision</span><span class="text-emerald-400">✦</span>
+          <span>Predictive Modeling</span><span class="text-lime-400">✦</span>
+          <span>Data Analytics &amp; BI</span><span class="text-emerald-400">✦</span>
+          <span>End-to-End Deployment</span><span class="text-teal-400">✦</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span>Machine Learning</span><span class="text-emerald-400">✦</span>
+          <span>Generative AI &amp; RAG</span><span class="text-teal-400">✦</span>
+          <span>Deep Learning &amp; Computer Vision</span><span class="text-emerald-400">✦</span>
+          <span>Predictive Modeling</span><span class="text-lime-400">✦</span>
+          <span>Data Analytics &amp; BI</span><span class="text-emerald-400">✦</span>
+          <span>End-to-End Deployment</span><span class="text-teal-400">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL SKILLS: DUAL-MODE (3D PERIODIC DECK + INTERACTIVE NEURAL SKILL CONSTELLATION) -->
+    <section id="stack" class="scroll-mt-24 py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#F4F4F0] leading-tight">
+            The periodic table of my<br class="hidden sm:inline" /> stack<span class="text-emerald-400">.</span>
+          </h2>
+
+          <!-- Interactive Dual-Mode Switcher -->
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#0B0C10]/90 border border-white/12 self-start md:self-auto">
+            <button id="modeGridBtn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#F4F4F0] text-black transition inline-flex items-center gap-1.5">
+              <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
+              <span>3D Periodic Deck</span>
+            </button>
+            <button id="modeOrbitBtn" type="button" class="px-4 py-2 rounded-full text-xs font-medium text-white/65 hover:text-white transition inline-flex items-center gap-1.5">
+              <i data-lucide="orbit" class="w-3.5 h-3.5"></i>
+              <span>Neural Skill Map</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="skillFilters" class="flex flex-wrap gap-2 reveal"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 8 cols: Switches seamlessly between 3D Keycap Grid & Live Neural Constellation -->
+          <div class="lg:col-span-8 reveal">
+            <div id="periodicGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+
+            <!-- Interactive Neural Skill Constellation Canvas -->
+            <div id="skillOrbitWrap" class="hidden relative rounded-3xl bg-[#090B0F]/90 backdrop-blur-md border border-white/10 overflow-hidden h-[430px] sm:h-[470px]">
+              <canvas id="skillOrbitCanvas" class="w-full h-full block cursor-pointer"></canvas>
+              <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-white/45 pointer-events-none">
+                <span>INTERACTIVE NEURAL SKILL GRAPH</span>
+                <span>HOVER OR CLICK ANY NODE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Orbital Element Inspector -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24 reveal">
+            <div id="skillInspector" class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#101319]/95 to-[#090B0E]/95 backdrop-blur-md border border-white/10 p-6 shadow-2xl space-y-5 transition-all duration-300">
+              <div id="inspAura" class="absolute -top-20 -right-20 w-56 h-56 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-500"></div>
+
+              <div class="relative flex items-center justify-between gap-4">
+                <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
+                  <div id="inspOrbit1" class="orbit-ring absolute inset-0 rounded-full border border-dashed opacity-50"></div>
+                  <div id="inspOrbit2" class="orbit-ring-reverse absolute inset-1.5 rounded-full border border-dotted opacity-35"></div>
+                  <div id="inspBadge" class="relative w-14 h-14 rounded-2xl flex flex-col items-center justify-center border font-bold shadow-lg">
+                    <span id="inspNum" class="text-[9px] font-mono opacity-70">01</span>
+                    <span id="inspSym" class="text-xl tracking-tight leading-none">Py</span>
+                  </div>
+                </div>
+                <span id="inspCat" class="text-[10px] font-mono uppercase tracking-[0.16em] px-3 py-1 rounded-full border">Languages &amp; Data</span>
+              </div>
+
+              <div class="relative">
+                <h3 id="inspName" class="text-2xl font-bold tracking-tight text-[#F4F4F0]">Python</h3>
+                <p id="inspDesc" class="text-sm text-white/65 leading-relaxed mt-2"></p>
+              </div>
+
+              <div class="relative pt-4 border-t border-white/[0.08]">
+                <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-white/40 mb-2">APPLIED IN</div>
+                <div id="inspTags" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS (WITH LIVE ANIMATED DATA-FLOW PIPELINES) -->
+    <section id="projects" class="scroll-mt-24 py-24 px-5 sm:px-8 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#F4F4F0]">
+            Featured projects<span class="text-emerald-400">.</span>
+          </h2>
+          <div id="projectFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="projectsList" class="space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & VERIFIED CERTIFICATIONS -->
+    <section id="education" class="scroll-mt-24 py-24 px-5 sm:px-8 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#F4F4F0]">
+            Education &amp; certifications<span class="text-emerald-400">.</span>
+          </h2>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 reveal">
+          <div class="rounded-3xl bg-gradient-to-br from-[#0F1513]/95 via-[#0B0D0F]/95 to-[#08090B]/95 backdrop-blur-md border border-white/12 p-7 flex flex-col justify-between gap-6 shadow-2xl">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[11px] font-mono tracking-[0.14em] uppercase text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 rounded-full">HCL GUVI · IIT-M INCUBATED</span>
+                <span class="text-xs font-mono text-white/45">Mar 2026</span>
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F4F4F0]">Master Data Science Program</h3>
+                <p class="text-sm text-white/60 mt-1">Certificate of Completion · IITM Pravartak &amp; CIIE Partnered</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] text-white/75">All Core Modules Completed</span>
+                <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] text-white/75">ML · DL · NLP · GenAI</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="text-[11px] font-mono text-white/40">VERIFIED CREDENTIAL</span>
+              <button type="button" data-cert="guvi" class="magnetic cert-open-btn inline-flex items-center gap-2 bg-[#F4F4F0] text-black hover:bg-emerald-300 text-xs font-semibold px-4 py-2 rounded-full transition">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-gradient-to-br from-[#0F1513]/95 via-[#0B0D0F]/95 to-[#08090B]/95 backdrop-blur-md border border-white/12 p-7 flex flex-col justify-between gap-6 shadow-2xl">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[11px] font-mono tracking-[0.14em] uppercase text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3 py-1 rounded-full">SKILL INDIA · NSDC · GRADE A</span>
+                <span class="text-xs font-mono text-white/45">Apr 2026</span>
+              </div>
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#F4F4F0]">Advanced Professional Certification in Data Science</h3>
+                <p class="text-sm text-white/60 mt-1">GUVI Geek Network · Skill India &amp; NSDC Recognized</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-[11px] text-emerald-300 font-medium">Grade A Distinction</span>
+                <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] text-white/75">National Skill Certification</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="text-[11px] font-mono text-white/40">VERIFIED CREDENTIAL</span>
+              <button type="button" data-cert="nsdc" class="magnetic cert-open-btn inline-flex items-center gap-2 bg-[#F4F4F0] text-black hover:bg-emerald-300 text-xs font-semibold px-4 py-2 rounded-full transition">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-mono text-white/40 uppercase tracking-[0.16em]">UNDERGRADUATE DEGREE</div>
+            <div class="text-lg sm:text-xl font-semibold text-[#F4F4F0] mt-1">Bachelor of Pharmacy (B.Pharm)</div>
+            <div class="text-xs sm:text-sm text-white/55 mt-0.5">Vinayaka Mission's College of Pharmacy, Salem</div>
+          </div>
+          <span class="self-start sm:self-center shrink-0 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-white/70">2021 – 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT BENTO GRID -->
+    <section id="impact" class="scroll-mt-24 py-24 px-5 sm:px-8 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#F4F4F0] reveal">
+          Proud moments<span class="text-emerald-400">.</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 reveal" id="impactGrid">
+          <div class="md:col-span-6 rounded-3xl bg-gradient-to-br from-[#0F1814]/95 to-[#090B0D]/95 backdrop-blur-md border border-emerald-400/15 p-7 sm:p-9 flex flex-col justify-between min-h-[240px]">
+            <div class="text-[11px] font-mono tracking-[0.18em] uppercase text-emerald-300">DEEP LEARNING · COMPUTER VISION</div>
+            <div class="my-4">
+              <div class="text-6xl sm:text-7xl font-bold tracking-[-0.04em] text-[#F4F4F0] tabular-nums">
+                <span class="counter" data-target="97.7" data-decimals="1" data-suffix="%">0%</span>
+              </div>
+              <p class="text-sm text-white/60 mt-2 max-w-sm">
+                Test accuracy &amp; F1-score achieved on Driver Drowsiness Detection using MobileNetV2 transfer learning.
+              </p>
+            </div>
+            <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: 97.7%;"></div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-3xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/10 p-6 flex flex-col justify-between">
+              <div class="text-[10px] font-mono tracking-[0.18em] uppercase text-teal-300">PREDICTIVE ML</div>
+              <div class="my-3">
+                <div class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F4F4F0] tabular-nums">
+                  <span class="counter" data-target="96.89" data-decimals="2" data-suffix="%">0%</span>
+                </div>
+                <p class="text-xs text-white/55 mt-1.5">ROC-AUC on 50K candidate records (90.86% accuracy, XGBoost).</p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/10 p-6 flex flex-col justify-between">
+              <div class="text-[10px] font-mono tracking-[0.18em] uppercase text-emerald-300">DATA ENGINEERING</div>
+              <div class="my-3">
+                <div class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F4F4F0] tabular-nums">
+                  <span class="counter" data-target="100" data-decimals="0" data-suffix="K+">0</span>
+                </div>
+                <p class="text-xs text-white/55 mt-1.5">Commercial delivery records cleaned, queried &amp; visualized.</p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/10 p-6 flex flex-col justify-between">
+              <div class="text-[10px] font-mono tracking-[0.18em] uppercase text-lime-300">GROUNDED GENAI</div>
+              <div class="my-3">
+                <div class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F4F4F0] tabular-nums">
+                  <span class="counter" data-target="224" data-decimals="0" data-suffix="">0</span>
+                </div>
+                <p class="text-xs text-white/55 mt-1.5">Product-country pricing scenarios validated with safe abstention.</p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/10 p-6 flex flex-col justify-between">
+              <div class="text-[10px] font-mono tracking-[0.18em] uppercase text-amber-300">PRODUCTION APPS</div>
+              <div class="my-3">
+                <div class="text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F4F4F0] tabular-nums">
+                  <span class="counter" data-target="6" data-decimals="0" data-suffix=" Live">0</span>
+                </div>
+                <p class="text-xs text-white/55 mt-1.5">Interactive AI, ML &amp; analytics dashboards deployed on Streamlit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="scroll-mt-24 pt-24 pb-14 px-5 sm:px-8 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto space-y-12">
+        <div class="space-y-3 reveal">
+          <h2 class="text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.04] text-[#F4F4F0] max-w-3xl">
+            Open to full-time<br />
+            <span class="text-white/45">opportunities</span><span class="text-emerald-400">.</span>
+          </h2>
+          <p class="text-base text-white/55">Interested in Data Science, AI/ML, and Analytics roles—let's connect.</p>
+        </div>
+
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/10 p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-white/40">DIRECT EMAIL</div>
+                <div class="text-sm sm:text-base font-medium text-[#F4F4F0] truncate mt-1">anbalaghanmeena@gmail.com</div>
+              </div>
+              <button id="copyEmailBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-emerald-500/15 border border-white/15 hover:border-emerald-400/40 text-[#F4F4F0] text-xs font-medium px-3.5 py-2 rounded-full transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="copyEmailLabel">Copy</span>
+              </button>
+            </div>
+
+            <a href="https://www.linkedin.com/in/anbalaghan-rathinam" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/35 p-5 flex items-center justify-between transition">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#F4F4F0]">
+                  <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-base font-semibold text-[#F4F4F0]">LinkedIn</div>
+
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/40 group-hover:text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+            </a>
+
+            <a href="https://github.com/ANBALAGHANRATHINAM" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#0B0C10]/85 backdrop-blur-md border border-white/[0.08] hover:border-emerald-400/35 p-5 flex items-center justify-between transition">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#F4F4F0]">
+                  <i data-lucide="github" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-base font-semibold text-[#F4F4F0]">GitHub</div>
+
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/40 group-hover:text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7 rounded-3xl bg-[#0B0C10]/90 backdrop-blur-md border border-white/10 p-6 sm:p-8">
+            <form id="contactForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cfName" class="block text-[11px] font-mono uppercase tracking-[0.16em] text-white/45 mb-2">Name</label>
+                  <input id="cfName" type="text" required placeholder="Your name" class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-emerald-400 focus:outline-none px-4 py-3 text-sm text-[#F4F4F0] placeholder:text-white/25 transition" />
+                </div>
+                <div>
+                  <label for="cfEmail" class="block text-[11px] font-mono uppercase tracking-[0.16em] text-white/45 mb-2">Email</label>
+                  <input id="cfEmail" type="email" required placeholder="you@company.com" class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-emerald-400 focus:outline-none px-4 py-3 text-sm text-[#F4F4F0] placeholder:text-white/25 transition" />
+                </div>
+              </div>
+              <div>
+                <label for="cfMsg" class="block text-[11px] font-mono uppercase tracking-[0.16em] text-white/45 mb-2">Message</label>
+                <textarea id="cfMsg" rows="4" required placeholder="Tell me about the role, team, or interview details..." class="w-full rounded-xl bg-white/[0.04] border border-white/10 focus:border-emerald-400 focus:outline-none px-4 py-3 text-sm text-[#F4F4F0] placeholder:text-white/25 transition resize-none"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span id="formStatus" class="text-xs text-white/45">Opens your email client pre-filled with your message.</span>
+                <button type="submit" class="magnetic inline-flex items-center gap-2 bg-[#F4F4F0] text-black hover:bg-emerald-300 text-xs font-semibold px-6 py-3 rounded-full transition">
+                  <span>Send Message</span>
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <footer class="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-white/40">
+          <span>© <span id="copyrightYear">2026</span> Anbalaghan Rathinam · Data Scientist</span>
+          <a href="#hero" data-scroll="hero" class="nav-jump inline-flex items-center gap-1.5 text-white/55 hover:text-emerald-300 transition">
+            <span>Back to top</span>
+            <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          </a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- IN-PAGE CERTIFICATE LIGHTBOX MODAL -->
+  <div id="certModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="relative max-w-4xl w-full rounded-3xl bg-[#0B0C10] border border-white/15 p-4 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h3 id="certModalTitle" class="text-base sm:text-lg font-semibold text-[#F4F4F0]">Certificate</h3>
+          <p id="certModalSub" class="text-xs text-white/50 mt-0.5"></p>
+        </div>
+        <button id="certModalClose" type="button" aria-label="Close certificate" class="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/10 flex items-center justify-center text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="rounded-2xl overflow-hidden bg-white border border-white/10 max-h-[75vh] flex items-center justify-center">
+        <img draggable="false" id="certModalImg" src="" alt="Verified certificate" class="max-w-full max-h-[74vh] w-auto h-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#F4F4F0] text-black text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2">
+    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    const CERTIFICATES = {
+      guvi: {
+        title: 'Master Data Science Program — Certificate of Completion',
+        sub: 'HCL GUVI (IIT-M Incubated · IITM Pravartak & CIIE) · Issued March 14, 2026',
+        img: "assets/cert-guvi.jpg",
+      },
+      nsdc: {
+        title: 'Advanced Professional Certification in Data Science — Grade A',
+        sub: 'Skill India · NSDC · GUVI Geek Network · Issued April 8, 2026',
+        img: "assets/cert-nsdc.jpg",
+      },
+    };
+
+    const CATEGORIES = {
+      lang: { label: 'Languages & Data', color: '#38BDF8', bg: 'rgba(56,189,248,0.12)', border: 'rgba(56,189,248,0.42)', glow: 'rgba(56,189,248,0.34)' },
+      ml:   { label: 'Machine Learning', color: '#34D399', bg: 'rgba(52,211,153,0.12)', border: 'rgba(52,211,153,0.42)', glow: 'rgba(52,211,153,0.34)' },
+      dl:   { label: 'Deep Learning & CV', color: '#C084FC', bg: 'rgba(192,132,252,0.12)', border: 'rgba(192,132,252,0.42)', glow: 'rgba(192,132,252,0.34)' },
+      ai:   { label: 'NLP & GenAI', color: '#F472B6', bg: 'rgba(244,114,182,0.12)', border: 'rgba(244,114,182,0.42)', glow: 'rgba(244,114,182,0.34)' },
+      bi:   { label: 'BI & Visualization', color: '#A3E635', bg: 'rgba(163,230,53,0.12)', border: 'rgba(163,230,53,0.42)', glow: 'rgba(163,230,53,0.34)' },
+      ops:  { label: 'Deployment & Tools', color: '#FBBF24', bg: 'rgba(251,191,36,0.12)', border: 'rgba(251,191,36,0.42)', glow: 'rgba(251,191,36,0.34)' },
+    };
+
+    const SKILLS = [
+      { num: '01', sym: 'Py', name: 'Python', cat: 'lang', desc: 'Primary language for end-to-end data pipelines, ML/DL training, NLP, computer vision, and API automation.', tags: ['All 6 Live Apps', 'Pipelines', 'Automation'] },
+      { num: '02', sym: 'Sq', name: 'SQL (MySQL)', cat: 'lang', desc: 'Relational schema design, query optimization, and data extraction for analytics and rolling historical datasets.', tags: ['Seismic Analytics', 'Supply Chain Optimization'] },
+      { num: '03', sym: 'Pd', name: 'Pandas', cat: 'lang', desc: 'High-volume data cleaning, missing-value handling, deduplication, and tabular feature transformations across 100K+ rows.', tags: ['100K+ Delivery Records', '50K User Datasets'] },
+      { num: '04', sym: 'Np', name: 'NumPy', cat: 'lang', desc: 'Vectorized numerical computing, array preprocessing, and mathematical operations powering ML & image workflows.', tags: ['Data Pipelines', 'Image Preprocessing'] },
+
+      { num: '05', sym: 'Sk', name: 'Scikit-learn', cat: 'ml', desc: 'Supervised & unsupervised modeling (classification, regression, K-Means, PCA), cross-validation, and hyperparameter tuning.', tags: ['Job Acceptance ML', 'User Segmentation'] },
+      { num: '06', sym: 'Xg', name: 'XGBoost', cat: 'ml', desc: 'Gradient-boosted decision trees optimized with 5-fold Randomized SearchCV for high ROC-AUC predictive modeling.', tags: ['96.89% ROC-AUC', '90.86% Accuracy'] },
+      { num: '07', sym: 'Fe', name: 'Feature Engineering', cat: 'ml', desc: 'Crafting domain-relevant predictors, scaling, encoding, and dimensionality reduction to lift model generalization.', tags: ['17 Behavioral Features', '50K Candidate Pipeline'] },
+      { num: '08', sym: 'St', name: 'Statistics & EDA', cat: 'ml', desc: 'Exploratory data analysis, hypothesis & A/B testing, outlier handling, and business pattern discovery.', tags: ['KPI Bottlenecks', 'Retention Insights'] },
+
+      { num: '09', sym: 'Tf', name: 'TensorFlow', cat: 'dl', desc: 'End-to-end deep learning architecture training, evaluation, and serialization for vision classification tasks.', tags: ['Driver Drowsiness Detection'] },
+      { num: '10', sym: 'Pt', name: 'PyTorch', cat: 'dl', desc: 'Flexible deep learning experimentation for neural network architectures, NLP, and transformer workflows.', tags: ['Deep Learning', 'Transformers'] },
+      { num: '11', sym: 'Kr', name: 'Keras', cat: 'dl', desc: 'Rapid CNN prototyping and transfer learning comparisons evaluated with confusion matrices and F1-scores.', tags: ['97.70% Test Accuracy', 'Transfer Learning'] },
+      { num: '12', sym: 'Cv', name: 'OpenCV', cat: 'dl', desc: 'Computer vision image preprocessing, facial region extraction, and frame-level inference pipelines.', tags: ['Real-Time Drowsiness Detection'] },
+
+      { num: '13', sym: 'Hf', name: 'Hugging Face', cat: 'ai', desc: 'Pretrained transformer models, tokenizers, and embedding workflows for production NLP applications.', tags: ['AI Customer Support Copilot'] },
+      { num: '14', sym: 'Tr', name: 'Transformers', cat: 'ai', desc: 'Intent classification, semantic embeddings, and contextual understanding for automated query resolution.', tags: ['Intent Classification', 'Semantic Retrieval'] },
+      { num: '15', sym: 'Lm', name: 'LLMs', cat: 'ai', desc: 'Grounded generative AI systems with structured fact validation and safe abstention to eliminate hallucinations.', tags: ['224 Pricing Scenarios Validated'] },
+      { num: '16', sym: 'Rg', name: 'NLP & RAG', cat: 'ai', desc: 'Retrieval-Augmented Generation pipelines combining knowledge retrieval, policy checks, and automated customer responses.', tags: ['ZENDS Copilot', 'Zero Hallucination'] },
+
+      { num: '17', sym: 'Bi', name: 'Power BI', cat: 'bi', desc: 'Executive KPI dashboards, interactive data modeling, and DAX measures for business and operational decision-making.', tags: ['DAX Measures', 'KPI Reporting'] },
+      { num: '18', sym: 'Pl', name: 'Plotly', cat: 'bi', desc: 'Interactive web-ready charts, geospatial visuals, and dynamic filtering inside analytics applications.', tags: ['Seismic Dashboard', 'Interactive Analytics'] },
+      { num: '19', sym: 'Mp', name: 'Matplotlib', cat: 'bi', desc: 'Statistical plots, confusion matrices, elbow curves, and Seaborn visual diagnostics for EDA and model evaluation.', tags: ['Seaborn', 'Model Diagnostics'] },
+      { num: '20', sym: 'Ex', name: 'MS Excel', cat: 'bi', desc: 'Structured data preparation, pivot summaries, and stakeholder-ready operational reporting.', tags: ['Reporting', 'Data Prep'] },
+
+      { num: '21', sym: 'Sl', name: 'Streamlit', cat: 'ops', desc: 'Rapid deployment of interactive ML, computer vision, GenAI, and analytics web apps with live user controls.', tags: ['6 Live Deployed Apps'] },
+      { num: '22', sym: 'Fa', name: 'FastAPI', cat: 'ops', desc: 'High-performance REST API integration and backend model serving for scalable data and AI applications.', tags: ['REST APIs', 'Model Serving'] },
+      { num: '23', sym: 'Aw', name: 'AWS EC2', cat: 'ops', desc: 'Cloud compute deployment and environment setup for hosting production ML and data services.', tags: ['Cloud Deployment', 'AWS'] },
+      { num: '24', sym: 'Gt', name: 'Git & GitHub', cat: 'ops', desc: 'Version control, reproducible Jupyter Notebook workflows, and clean open-source project documentation.', tags: ['Jupyter Notebook', 'Version Control'] },
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'copilot', num: '01', category: 'genai',
+        title: 'AI Customer Support Copilot — ZENDS Communications',
+        metric: '224 Pricing Scenarios Validated',
+        desc: 'An NLP and RAG copilot that classifies customer intent, retrieves verified policy & SLA knowledge, and enforces structured fact validation to eliminate hallucinations.',
+        highlights: [
+          'Built an end-to-end NLP & RAG pipeline using DistilBERT and Sentence Transformers for intent classification and semantic retrieval.',
+          'Implemented structured fact validation for pricing, SLAs, and policies to prevent mismatched or hallucinated answers.',
+          'Validated against 224 product-country pricing combinations and multi-product comparisons with safe abstention for unsupported queries.',
+        ],
+        tags: ['Python', 'Transformers', 'RAG', 'NLP', 'Streamlit'],
+        liveUrl: 'https://ai-customer-support-copilot-mztosiy4pg34hfg5bz3639.streamlit.app/',
+        githubUrl: 'https://github.com/ANBALAGHANRATHINAM/AI-Customer-Support-Copilot',
+        diagram: {
+          label: 'GROUNDED RAG PIPELINE',
+          nodes: [
+            { step: '01', title: 'Customer Query', sub: 'Intent Classification' },
+            { step: '02', title: 'Semantic Retrieval', sub: 'Policy & SLA Knowledge' },
+            { step: '03', title: 'Fact Validator', sub: '224 Pricing Checks' },
+            { step: '04', title: 'Safe Response', sub: 'Grounded / Abstain' },
+          ],
+        },
+      },
+      {
+        id: 'drowsiness', num: '02', category: 'genai',
+        title: 'Driver Drowsiness Detection System',
+        metric: '97.70% Accuracy & F1-Score',
+        desc: 'A deep learning computer vision application that detects driver fatigue from facial imagery by benchmarking custom CNNs against MobileNetV2 transfer learning.',
+        highlights: [
+          'Built facial image preprocessing and deep learning classification pipelines with OpenCV, TensorFlow, and Keras.',
+          'Benchmarked a custom CNN architecture against MobileNetV2 transfer learning using confusion matrices and classification reports.',
+          'Achieved 97.70% test accuracy and F1-score with MobileNetV2 and deployed live on Streamlit.',
+        ],
+        tags: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'Streamlit'],
+        liveUrl: 'https://driver-drowsiness-detection-gxvm7v7xckeuk4yatyptcb.streamlit.app/',
+        githubUrl: 'https://github.com/ANBALAGHANRATHINAM/driver-drowsiness-detection',
+        diagram: {
+          label: 'COMPUTER VISION FLOW',
+          nodes: [
+            { step: '01', title: 'Facial Input', sub: 'OpenCV Preprocessing' },
+            { step: '02', title: 'Transfer Learning', sub: 'MobileNetV2 vs CNN' },
+            { step: '03', title: 'Evaluation', sub: '97.70% Test F1' },
+            { step: '04', title: 'Live Alert UI', sub: 'Streamlit Deployment' },
+          ],
+        },
+      },
+      {
+        id: 'job-acceptance', num: '03', category: 'ml',
+        title: 'Job Acceptance Prediction System',
+        metric: '96.89% ROC-AUC · 50K Records',
+        desc: 'An end-to-end predictive ML pipeline trained on 50,000 candidate records to forecast offer acceptance and help recruiting teams prioritize outreach.',
+        highlights: [
+          'Engineered preprocessing and feature pipelines across 50K candidate records.',
+          'Compared Logistic Regression, Random Forest, and XGBoost, optimizing XGBoost via 5-fold Randomized SearchCV.',
+          'Delivered 90.86% accuracy, 84.88% F1-score, and 96.89% ROC-AUC inside an interactive Streamlit app.',
+        ],
+        tags: ['Python', 'XGBoost', 'Scikit-learn', 'Feature Engineering', 'Streamlit'],
+        liveUrl: 'https://job-acceptance-prediction-system-icfjohtp9rvkpbhnqe3au7.streamlit.app/',
+        githubUrl: 'https://github.com/ANBALAGHANRATHINAM/Job-Acceptance-Prediction-System',
+        diagram: {
+          label: 'PREDICTIVE ML PIPELINE',
+          nodes: [
+            { step: '01', title: '50K Candidates', sub: 'Cleaning & Encoding' },
+            { step: '02', title: 'Model Benchmark', sub: 'LR · RF · XGBoost' },
+            { step: '03', title: '5-Fold Tuning', sub: '96.89% ROC-AUC' },
+            { step: '04', title: 'Live Predictor', sub: 'Streamlit App' },
+          ],
+        },
+      },
+      {
+        id: 'segmentation', num: '04', category: 'ml',
+        title: 'App User Behavior Segmentation',
+        metric: '50K Users · 4 Distinct Segments',
+        desc: 'An unsupervised clustering system analyzing 17 behavioral features across 50,000 app users to drive targeted retention, engagement, and product strategy.',
+        highlights: [
+          'Built an unsupervised learning pipeline using K-Means, the Elbow Method, and PCA across 17 behavioral features.',
+          'Identified and profiled 4 actionable user personas from 50K user behavior logs.',
+          'Translated cluster insights into concrete retention and engagement recommendations via Streamlit.',
+        ],
+        tags: ['Python', 'Scikit-learn', 'PCA', 'K-Means', 'Streamlit'],
+        liveUrl: 'https://app-user-behavior-segmentation-6wivagexmpcuej7lpehpkz.streamlit.app/',
+        githubUrl: 'https://github.com/ANBALAGHANRATHINAM/app-user-behavior-segmentation',
+        diagram: {
+          label: 'UNSUPERVISED CLUSTERING',
+          nodes: [
+            { step: '01', title: '50K App Users', sub: '17 Behavioral Signals' },
+            { step: '02', title: 'PCA & Elbow', sub: 'Optimal K Selection' },
+            { step: '03', title: '4 Personas', sub: 'Cluster Profiling' },
+            { step: '04', title: 'Product Playbook', sub: 'Retention Insights' },
+          ],
+        },
+      },
+      {
+        id: 'seismic', num: '05', category: 'bi',
+        title: 'Dynamic 5-Year Historical Seismic Analytics Platform',
+        metric: '5-Year Rolling REST API + MySQL',
+        desc: 'A live automated data pipeline ingesting rolling 5-year global seismic events via REST APIs into an optimized MySQL warehouse with real-time Streamlit exploration.',
+        highlights: [
+          'Engineered a dynamic REST API ingestion pipeline maintaining a rolling 5-year historical seismic dataset.',
+          'Designed optimized MySQL database schemas and automated validation checks to eliminate duplicates and anomalies.',
+          'Built an interactive Streamlit analytics dashboard with magnitude and regional filters for real-time trend discovery.',
+        ],
+        tags: ['Python', 'SQL (MySQL)', 'REST API', 'Pandas', 'Streamlit'],
+        liveUrl: 'https://global-seismic-analysis-hwqgkbq8sc586auoperod9.streamlit.app/',
+        githubUrl: 'https://github.com/ANBALAGHANRATHINAM/global-seismic-analysis',
+        diagram: {
+          label: 'AUTOMATED DATA PIPELINE',
+          nodes: [
+            { step: '01', title: 'REST API Fetch', sub: '5-Year Rolling Feed' },
+            { step: '02', title: 'Data Validator', sub: 'Dedup & Anomaly Check' },
+            { step: '03', title: 'MySQL Schema', sub: 'Indexed Query Layer' },
+            { step: '04', title: 'Seismic Explorer', sub: 'Magnitude & Region UI' },
+          ],
+        },
+      },
+      {
+        id: 'supply-chain', num: '06', category: 'bi',
+        title: 'Commercial Supply Chain & Delivery Optimization',
+        metric: '100,000+ Delivery Records Analyzed',
+        desc: 'A large-scale operational analytics dashboard uncovering logistics delays, customer patterns, and fulfillment KPIs across 100K+ commercial delivery records.',
+        highlights: [
+          'Cleaned, deduplicated, and structured over 100,000 raw commercial delivery records for reliable analytics.',
+          'Conducted deep EDA using Python, Pandas, NumPy, and SQL to isolate operational bottlenecks and delivery delays.',
+          'Built interactive KPI performance dashboards to support data-driven logistics optimization.',
+        ],
+        tags: ['Python', 'Pandas', 'SQL (MySQL)', 'Matplotlib', 'Streamlit'],
+        liveUrl: 'https://food-delivery-analytics-dashboard-scfit6hfpgbaszlkmvhjzd.streamlit.app/',
+        githubUrl: 'https://github.com/ANBALAGHANRATHINAM/food-delivery-analytics-dashboard',
+        diagram: {
+          label: 'LOGISTICS KPI ENGINE',
+          nodes: [
+            { step: '01', title: '100K+ Orders', sub: 'Raw Delivery Logs' },
+            { step: '02', title: 'EDA & SQL', sub: 'Bottleneck Detection' },
+            { step: '03', title: 'KPI Modeling', sub: 'Delay & SLA Metrics' },
+            { step: '04', title: 'Live Dashboard', sub: 'Actionable Reports' },
+          ],
+        },
+      },
+    ];
+
+    // PRELOADER
+    (function initPreloader() {
+      const preloader = document.getElementById('preloader');
+      const bar = document.getElementById('preloaderBar');
+      const count = document.getElementById('preloaderCount');
+      let val = 0, finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        bar.style.width = '100%';
+        count.textContent = '100';
+        setTimeout(() => preloader.classList.add('done'), 160);
+      }
+      preloader.addEventListener('click', finish);
+      const timer = setInterval(() => {
+        val += Math.floor(Math.random() * 14) + 10;
+        if (val >= 100) { clearInterval(timer); finish(); }
+        else { bar.style.width = val + '%'; count.textContent = String(val); }
+      }, 55);
+    })();
+
+    // WHOLE-PAGE BRIGHTER INTERACTIVE NEURAL MESH CANVAS
+    (function initGlobalNeuralMesh() {
+      const canvas = document.getElementById('neuralCanvas');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, rafId = null;
+      const mouse = { x: -999, y: -999 };
+      const nodes = [];
+      const COUNT = 54;
+
+      function resize() {
+        w = canvas.width = Math.max(1, window.innerWidth);
+        h = canvas.height = Math.max(1, window.innerHeight);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < COUNT; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.34,
+          vy: (Math.random() - 0.5) * 0.34,
+          r: Math.random() * 1.6 + 1.0,
+          emerald: i % 3 === 0,
+        });
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = -999; mouse.y = -999;
+      });
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.emerald ? 'rgba(52, 211, 153, 0.44)' : 'rgba(244, 244, 240, 0.30)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 150) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - d / 150) * 0.16})`;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+          }
+
+          const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+          if (md < 180) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - md / 180) * 0.34})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(frame);
+    })();
+
+    // TOP SCROLL PROGRESS + AMBIENT GLOW (Portrait stays steady until directly hovered)
+    const scrollProgress = document.getElementById('scrollProgress');
+    const ambientGlow = document.getElementById('ambientGlow');
+    document.addEventListener('mousemove', (e) => {
+      ambientGlow.style.setProperty('--mx', e.clientX + 'px');
+      ambientGlow.style.setProperty('--my', e.clientY + 'px');
+    });
+
+    function updateProgressBar() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      scrollProgress.style.width = pct.toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', updateProgressBar, { passive: true });
+
+    // 3D GLASS TILT + LIVE SPECULAR GLINT ON HERO PORTRAIT
+    const heroTiltCard = document.getElementById('heroTiltCard');
+    const heroGlintLayer = document.getElementById('heroGlintLayer');
+    if (heroTiltCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      heroTiltCard.addEventListener('mousemove', (e) => {
+        const r = heroTiltCard.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rotY = (px - 0.5) * 14;
+        const rotX = (0.5 - py) * 14;
+        heroTiltCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+        if (heroGlintLayer) {
+          heroGlintLayer.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+          heroGlintLayer.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+        }
+      });
+      heroTiltCard.addEventListener('mouseleave', () => {
+        heroTiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    }
+
+    // AUTO-UPDATE FOOTER COPYRIGHT YEAR DYNAMICALLY
+    const copyrightYearEl = document.getElementById('copyrightYear');
+    if (copyrightYearEl) copyrightYearEl.textContent = String(new Date().getFullYear());
+
+    // PREVENT BROWSER TRANSPARENT GHOST-IMAGE DRAGGING GLOBALLY
+    document.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    });
+    updateProgressBar();
+
+    // MAGNETIC BUTTONS
+    function bindMagnetic() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        if (btn.dataset.magBound) return;
+        btn.dataset.magBound = '1';
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.22;
+          const y = (e.clientY - r.top - r.height / 2) * 0.22;
+          btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+    }
+    bindMagnetic();
+
+    // SMOOTH NAVIGATION & SCROLL-SPY
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionIds = ['about', 'stack', 'projects', 'education', 'impact', 'contact'];
+
+    function setActiveNav(id) {
+      navLinks.forEach((l) => {
+        const active = l.dataset.nav === id;
+        l.classList.toggle('bg-[#F4F4F0]', active);
+        l.classList.toggle('text-black', active);
+        l.classList.toggle('text-white/65', !active);
+      });
+    }
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.nav-jump').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.dataset.scroll;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        mobileMenu.classList.add('hidden');
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveNav(sectionIds.includes(targetId) ? targetId : '');
+      });
+    });
+
+    function updateScrollSpy() {
+      const scrollPos = window.scrollY + 180;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) current = id;
+      }
+      setActiveNav(current);
+    }
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
+    updateScrollSpy();
+
+    // 3D HANGING LANYARD ID CARD + HOLOGRAPHIC SHEEN
+    const idCardTilt = document.getElementById('idCardTilt');
+    const idCard3D = document.getElementById('idCard3D');
+
+    function toggleFlip() { idCard3D.classList.toggle('is-flipped'); }
+    idCard3D.addEventListener('click', toggleFlip);
+    idCard3D.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+    });
+    idCardTilt.addEventListener('mousemove', (e) => {
+      const rect = idCardTilt.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      idCardTilt.style.transform = `rotateX(${((0.5 - py) * 14).toFixed(2)}deg) rotateY(${((px - 0.5) * 16).toFixed(2)}deg)`;
+      idCard3D.style.setProperty('--hx', (px * 100).toFixed(1) + '%');
+      idCard3D.style.setProperty('--hy', (py * 100).toFixed(1) + '%');
+    });
+    idCardTilt.addEventListener('mouseleave', () => { idCardTilt.style.transform = 'none'; });
+
+    // DUAL-MODE STACK: 3D PERIODIC DECK + INTERACTIVE NEURAL SKILL CONSTELLATION
+    let activeSkillFilter = 'all';
+    let selectedSkillNum = '01';
+    let stackMode = 'grid'; // 'grid' | 'orbit'
+    let orbitRaf = null;
+
+    const skillFiltersEl = document.getElementById('skillFilters');
+    const periodicGridEl = document.getElementById('periodicGrid');
+    const skillOrbitWrap = document.getElementById('skillOrbitWrap');
+    const skillOrbitCanvas = document.getElementById('skillOrbitCanvas');
+    const modeGridBtn = document.getElementById('modeGridBtn');
+    const modeOrbitBtn = document.getElementById('modeOrbitBtn');
+
+    function setStackMode(mode) {
+      stackMode = mode;
+      const isGrid = mode === 'grid';
+      periodicGridEl.classList.toggle('hidden', !isGrid);
+      skillOrbitWrap.classList.toggle('hidden', isGrid);
+
+      modeGridBtn.className = isGrid
+        ? 'px-4 py-2 rounded-full text-xs font-semibold bg-[#F4F4F0] text-black transition inline-flex items-center gap-1.5'
+        : 'px-4 py-2 rounded-full text-xs font-medium text-white/65 hover:text-white transition inline-flex items-center gap-1.5';
+      modeOrbitBtn.className = !isGrid
+        ? 'px-4 py-2 rounded-full text-xs font-semibold bg-[#F4F4F0] text-black transition inline-flex items-center gap-1.5'
+        : 'px-4 py-2 rounded-full text-xs font-medium text-white/65 hover:text-white transition inline-flex items-center gap-1.5';
+
+      if (!isGrid) startSkillOrbit();
+      else if (orbitRaf) { cancelAnimationFrame(orbitRaf); orbitRaf = null; }
+    }
+    modeGridBtn.addEventListener('click', () => setStackMode('grid'));
+    modeOrbitBtn.addEventListener('click', () => setStackMode('orbit'));
+
+    function renderSkillFilters() {
+      const items = [{ key: 'all', label: 'All (24)', color: '#F4F4F0' }].concat(
+        Object.entries(CATEGORIES).map(([key, cfg]) => ({ key, label: cfg.label, color: cfg.color }))
+      );
+      skillFiltersEl.innerHTML = items.map((item) => {
+        const isActive = activeSkillFilter === item.key;
+        return `
+          <button type="button" data-cat="${item.key}" class="skill-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-2 ${
+            isActive ? 'bg-[#F4F4F0] text-black border-[#F4F4F0]' : 'bg-[#0B0C10]/85 text-white/70 border-white/10 hover:border-white/25 hover:text-white'
+          }">
+            ${item.key !== 'all' ? `<span class="w-2 h-2 rounded-full" style="background:${item.color}"></span>` : ''}
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+      skillFiltersEl.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSkillFilter = btn.dataset.cat;
+          renderSkillFilters();
+          renderPeriodicGrid(true);
+          if (activeSkillFilter !== 'all') {
+            const firstMatch = SKILLS.find((s) => s.cat === activeSkillFilter);
+            if (firstMatch) selectSkill(firstMatch.num);
+          }
+        });
+      });
+    }
+
+    function updateInspector(skill) {
+      const cfg = CATEGORIES[skill.cat];
+      const badge = document.getElementById('inspBadge');
+      const catEl = document.getElementById('inspCat');
+      badge.style.background = cfg.bg;
+      badge.style.borderColor = cfg.border;
+      badge.style.color = cfg.color;
+      document.getElementById('inspAura').style.background = cfg.color;
+      document.getElementById('inspOrbit1').style.borderColor = cfg.color;
+      document.getElementById('inspOrbit2').style.borderColor = cfg.color;
+      catEl.style.background = cfg.bg;
+      catEl.style.borderColor = cfg.border;
+      catEl.style.color = cfg.color;
+      catEl.textContent = cfg.label;
+      document.getElementById('inspNum').textContent = skill.num;
+      document.getElementById('inspSym').textContent = skill.sym;
+      document.getElementById('inspName').textContent = skill.name;
+      document.getElementById('inspDesc').textContent = skill.desc;
+      document.getElementById('inspTags').innerHTML = skill.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-mono text-white/75">${t}</span>`)
+        .join('');
+    }
+
+    function selectSkill(num) {
+      selectedSkillNum = num;
+      const skill = SKILLS.find((s) => s.num === num) || SKILLS[0];
+      updateInspector(skill);
+      const tiles = Array.from(document.querySelectorAll('.pt-tile'));
+      const selIdx = tiles.findIndex((t) => t.dataset.num === num);
+      tiles.forEach((tile, idx) => {
+        const isSel = tile.dataset.num === num;
+        tile.classList.toggle('active', isSel);
+        // Neighboring-key ripple highlight (left/right/above/below in 6-col desktop grid)
+        const isNeighbor = selIdx >= 0 && !isSel && (
+          Math.abs(idx - selIdx) === 1 || Math.abs(idx - selIdx) === 6
+        );
+        tile.classList.toggle('neighbor', isNeighbor);
+        const cfg = CATEGORIES[tile.dataset.cat];
+        tile.style.borderColor = isSel ? cfg.color : 'rgba(255,255,255,0.09)';
+        tile.style.boxShadow = isSel
+          ? `0 8px 26px ${cfg.bg}, 0 6px 0 rgba(0,0,0,0.58), inset 0 0 0 1px ${cfg.color}`
+          : '0 6px 0 rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.13)';
+      });
+    }
+
+    function renderPeriodicGrid(animateWave = false) {
+      periodicGridEl.innerHTML = SKILLS.map((s, i) => {
+        const cfg = CATEGORIES[s.cat];
+        const dimmed = activeSkillFilter !== 'all' && s.cat !== activeSkillFilter;
+        const isSel = s.num === selectedSkillNum;
+        return `
+          <button
+            type="button"
+            data-num="${s.num}"
+            data-cat="${s.cat}"
+            class="pt-tile ${animateWave ? 'tile-animate' : ''} text-left rounded-2xl p-3 border flex flex-col justify-between aspect-square ${dimmed ? 'dimmed' : ''} ${isSel ? 'active' : ''}"
+            style="--tile-glow:${cfg.glow}; animation-delay:${animateWave ? (i * 18) + 'ms' : '0ms'}; border-color:${isSel ? cfg.color : 'rgba(255,255,255,0.09)'};"
+          >
+            <div class="relative z-10 flex items-center justify-between w-full">
+              <span class="text-[10px] font-mono text-white/35">${s.num}</span>
+              <span class="w-1.5 h-1.5 rounded-full" style="background:${cfg.color}; box-shadow: 0 0 8px ${cfg.color};"></span>
+            </div>
+            <div class="relative z-10">
+              <div class="text-xl sm:text-2xl font-bold tracking-tight leading-none" style="color:${cfg.color}">${s.sym}</div>
+              <div class="text-[10px] sm:text-[11px] text-white/80 font-medium truncate mt-1.5">${s.name}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      periodicGridEl.querySelectorAll('.pt-tile').forEach((tile) => {
+        tile.addEventListener('mousemove', (e) => {
+          const r = tile.getBoundingClientRect();
+          tile.style.setProperty('--tx', (e.clientX - r.left) + 'px');
+          tile.style.setProperty('--ty', (e.clientY - r.top) + 'px');
+        });
+        tile.addEventListener('mouseenter', () => selectSkill(tile.dataset.num));
+        tile.addEventListener('click', () => selectSkill(tile.dataset.num));
+      });
+    }
+
+    // INTERACTIVE NEURAL SKILL ORBIT CANVAS
+    let orbitNodes = [];
+    let orbitAngle = 0;
+    function startSkillOrbit() {
+      if (orbitRaf) cancelAnimationFrame(orbitRaf);
+      const ctx = skillOrbitCanvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function sizeCanvas() {
+        const rect = skillOrbitWrap.getBoundingClientRect();
+        skillOrbitCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        skillOrbitCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      sizeCanvas();
+
+      const catKeys = Object.keys(CATEGORIES);
+
+      function drawOrbit() {
+        const rect = skillOrbitWrap.getBoundingClientRect();
+        const cw = rect.width, ch = rect.height;
+        const cx = cw / 2, cy = ch / 2;
+        const maxR = Math.min(cw, ch) * 0.41;
+
+        ctx.clearRect(0, 0, cw, ch);
+        orbitAngle += 0.0022;
+
+        // Concentric guide orbits
+        [0.48, 0.78, 1.0].forEach((f) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Compute node positions
+        orbitNodes = SKILLS.map((s, idx) => {
+          const cIdx = catKeys.indexOf(s.cat);
+          const inCatIdx = idx % 4;
+          const ring = inCatIdx < 2 ? maxR * 0.54 : maxR * 0.92;
+          const baseA = (cIdx / 6) * Math.PI * 2 + (inCatIdx * 0.24);
+          const a = baseA + (inCatIdx < 2 ? orbitAngle : -orbitAngle * 0.75);
+          return {
+            skill: s,
+            x: cx + Math.cos(a) * ring,
+            y: cy + Math.sin(a) * ring,
+            r: s.num === selectedSkillNum ? 24 : 18,
+            dimmed: activeSkillFilter !== 'all' && s.cat !== activeSkillFilter,
+          };
+        });
+
+        // Draw links to center + same-category links
+        orbitNodes.forEach((node) => {
+          const cfg = CATEGORIES[node.skill.cat];
+          const isSel = node.skill.num === selectedSkillNum;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(node.x, node.y);
+          ctx.strokeStyle = isSel ? cfg.color : (node.dimmed ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.09)');
+          ctx.lineWidth = isSel ? 1.8 : 0.8;
+          ctx.stroke();
+        });
+
+        // Central AI Core Hub
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.fillStyle = '#0D1311';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(52,211,153,0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#34D399';
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('AI / DS', cx, cy - 5);
+        ctx.fillStyle = 'rgba(244,244,240,0.65)';
+        ctx.font = '500 9px "Inter", sans-serif';
+        ctx.fillText('STACK', cx, cy + 8);
+
+        // Draw skill nodes
+        orbitNodes.forEach((node) => {
+          const cfg = CATEGORIES[node.skill.cat];
+          const isSel = node.skill.num === selectedSkillNum;
+          ctx.save();
+          ctx.globalAlpha = node.dimmed ? 0.2 : 1;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+          ctx.fillStyle = isSel ? cfg.color : '#0E1117';
+          ctx.fill();
+          ctx.strokeStyle = cfg.color;
+          ctx.lineWidth = isSel ? 2.5 : 1.3;
+          ctx.stroke();
+
+          ctx.fillStyle = isSel ? '#060608' : cfg.color;
+          ctx.font = isSel ? '700 12px "Inter", sans-serif' : '600 11px "Inter", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(node.skill.sym, node.x, node.y);
+          ctx.restore();
+        });
+
+        if (stackMode === 'orbit') orbitRaf = requestAnimationFrame(drawOrbit);
+      }
+
+      drawOrbit();
+    }
+
+    function handleOrbitPointer(e) {
+      const rect = skillOrbitCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      for (const node of orbitNodes) {
+        if (Math.hypot(x - node.x, y - node.y) <= node.r + 6) {
+          selectSkill(node.skill.num);
+          return;
+        }
+      }
+    }
+    skillOrbitCanvas.addEventListener('mousemove', handleOrbitPointer);
+    skillOrbitCanvas.addEventListener('click', handleOrbitPointer);
+
+    renderSkillFilters();
+    renderPeriodicGrid(false);
+    selectSkill('01');
+
+    // FEATURED PROJECTS + LIVE ANIMATED DATA-FLOW PULSE
+    let activeProjectCat = 'all';
+    let flowInterval = null;
+    let flowStep = 0;
+    const projectFiltersEl = document.getElementById('projectFilters');
+    const projectsListEl = document.getElementById('projectsList');
+
+    const PROJECT_TABS = [
+      { key: 'all', label: 'All (6)' },
+      { key: 'genai', label: 'GenAI & Vision (2)' },
+      { key: 'ml', label: 'Machine Learning (2)' },
+      { key: 'bi', label: 'Data & BI (2)' },
+    ];
+
+    function renderProjectFilters() {
+      projectFiltersEl.innerHTML = PROJECT_TABS.map((t) => {
+        const active = activeProjectCat === t.key;
+        return `
+          <button type="button" data-pcat="${t.key}" class="proj-filter-btn px-4 py-1.5 rounded-full text-xs font-medium border transition ${
+            active ? 'bg-[#F4F4F0] text-black border-[#F4F4F0]' : 'bg-[#0B0C10]/85 text-white/70 border-white/10 hover:border-white/25 hover:text-white'
+          }">${t.label}</button>
+        `;
+      }).join('');
+      projectFiltersEl.querySelectorAll('.proj-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeProjectCat = btn.dataset.pcat;
+          renderProjectFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function startPipelinePulse() {
+      if (flowInterval) clearInterval(flowInterval);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const updateNodes = () => {
+        document.querySelectorAll('.pipeline-grid').forEach((grid) => {
+          const nodes = grid.querySelectorAll('.pipeline-node');
+          nodes.forEach((node, idx) => {
+            node.classList.toggle('flow-active', idx === flowStep % nodes.length);
+          });
+        });
+        flowStep++;
+      };
+      updateNodes();
+      flowInterval = setInterval(updateNodes, 1350);
+    }
+
+    function renderProjects() {
+      const filtered = activeProjectCat === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeProjectCat);
+      projectsListEl.innerHTML = filtered.map((p) => `
+        <article id="proj-${p.id}" class="scroll-mt-24 rounded-3xl bg-gradient-to-br from-[#0F1312]/95 via-[#0A0C0F]/95 to-[#08090B]/95 backdrop-blur-md border border-white/10 hover:border-emerald-400/25 transition p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-xs font-mono text-emerald-400">PROJECT ${p.num}</span>
+              <span class="text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">${p.metric}</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F4F0] leading-snug">${p.title}</h3>
+            <p class="text-sm sm:text-base text-white/65 leading-relaxed">${p.desc}</p>
+            <ul class="space-y-2 pt-1">
+              ${p.highlights.map((h) => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-white/60 leading-relaxed">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              ${p.tags.map((tag) => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] font-mono text-white/75">${tag}</span>`).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-3">
+              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="magnetic inline-flex items-center gap-2 bg-[#F4F4F0] text-black hover:bg-emerald-300 text-xs font-semibold px-5 py-2.5 rounded-full transition">
+                <span>Launch Live App</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/[0.05] hover:bg-white/10 border border-white/15 text-[#F4F4F0] text-xs font-medium px-4 py-2.5 rounded-full transition">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#060708] border border-white/10 p-5 space-y-4 relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                </div>
+                <span class="text-[10px] font-mono tracking-[0.16em] uppercase text-emerald-300">${p.diagram.label}</span>
+              </div>
+
+              <div class="pipeline-grid grid grid-cols-2 gap-2.5">
+                ${p.diagram.nodes.map((n) => `
+                  <div class="pipeline-node p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono text-emerald-400">${n.step}</span>
+                      <span class="flow-dot w-1.5 h-1.5 rounded-full bg-white/20 transition-all duration-300"></span>
+                    </div>
+                    <div class="text-xs font-semibold text-[#F4F4F0] mt-1.5">${n.title}</div>
+                    <div class="text-[11px] text-white/45 mt-0.5">${n.sub}</div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between pt-1 text-[10px] font-mono text-white/35">
+                <span>STATUS · DEPLOYED</span>
+                <span class="text-emerald-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>LIVE ON STREAMLIT</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+      bindMagnetic();
+      startPipelinePulse();
+    }
+
+    renderProjectFilters();
+    renderProjects();
+
+    // CERTIFICATE LIGHTBOX MODAL
+    const certModal = document.getElementById('certModal');
+    const certModalTitle = document.getElementById('certModalTitle');
+    const certModalSub = document.getElementById('certModalSub');
+    const certModalImg = document.getElementById('certModalImg');
+    const certModalClose = document.getElementById('certModalClose');
+
+    function openCertModal(key) {
+      const cert = CERTIFICATES[key];
+      if (!cert) return;
+      certModalTitle.textContent = cert.title;
+      certModalSub.textContent = cert.sub;
+      certModalImg.src = cert.img;
+      certModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCertModal() {
+      certModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.cert-open-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openCertModal(btn.dataset.cert));
+    });
+    certModalClose.addEventListener('click', closeCertModal);
+    certModal.addEventListener('click', (e) => { if (e.target === certModal) closeCertModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !certModal.classList.contains('hidden')) closeCertModal();
+    });
+
+    // SCROLL REVEAL & IMPACT COUNTERS
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    let countersAnimated = false;
+    const impactGrid = document.getElementById('impactGrid');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !countersAnimated) {
+          countersAnimated = true;
+          document.querySelectorAll('.counter').forEach((el) => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1200;
+            const start = performance.now();
+            function tick(now) {
+              const p = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = (target * eased).toFixed(decimals) + suffix;
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    if (impactGrid) counterObserver.observe(impactGrid);
+
+    // TOAST & EMAIL COPY
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-3'), 2500);
+    }
+
+    function copyEmail() {
+      const email = 'anbalaghanmeena@gmail.com';
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      const lbl = document.getElementById('copyEmailLabel');
+      if (lbl) {
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy'; }, 2000);
+      }
+      showToast('Email copied: ' + email);
+    }
+    document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+
+    // CONTACT FORM
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cfName').value.trim();
+      const email = document.getElementById('cfEmail').value.trim();
+      const msg = document.getElementById('cfMsg').value.trim();
+      if (!name || !email || !msg) return;
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Anbalaghan,\n\n${msg}\n\nBest,\n${name} (${email})`);
+      window.location.href = `mailto:anbalaghanmeena@gmail.com?subject=${subject}&body=${body}`;
+      formStatus.textContent = 'Draft opened in your email app!';
+      formStatus.classList.remove('text-white/45');
+      formStatus.classList.add('text-emerald-400');
+      showToast('Message ready in your email app');
+      contactForm.reset();
+    });
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
